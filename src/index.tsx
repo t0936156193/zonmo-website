@@ -25,7 +25,7 @@ app.get('/sitemap.xml', (c) => {
 
 // Layout renderer
 type PageMeta = { title?: string; description?: string; canonical?: string; ogImage?: string; ogAlt?: string; keywords?: string; jsonLd?: object[]; sub?: boolean }
-const CSS_VERSION = '20260922e' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
+const CSS_VERSION = '20261104a' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
 // GA4 評估 ID（資源「中華鋁模官網」555333777，掛在佑昇 GA 帳戶下）。空字串＝不載入追蹤碼。事件：phone_click／email_click／generate_lead（表單送出成功）。
 const GA_ID = 'G-RKGHFZP6N6'
 const DEFAULT_DESC = '中華鋁模有限公司專注鋁合金模板、傳統模板與地下結構／逆打工法施工，具住宅、產業園區、公共建設與土木工程實績，累計承攬總額逾 5.7 億，提供精準、高效、安全的模板工程解決方案。'
@@ -446,6 +446,7 @@ if (container) {
 // ── Hero Section ─────────────────────────────────────────────────────────────
 const Hero = () => (
   <section class="hero">
+    <div class="hero-photo" aria-hidden="true"></div>
     <div class="hero-bg-grid"></div>
     <div class="hero-particles"></div>
     <div class="hero-content">
