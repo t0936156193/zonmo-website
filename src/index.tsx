@@ -1034,6 +1034,7 @@ const Contact = () => (
               <label>訊息內容</label>
               <textarea name="訊息內容" placeholder="請描述您的工程需求或問題..."></textarea>
             </div>
+            <p class="form-consent" style="font-size:.85rem;line-height:1.6;color:rgba(255,255,255,.8);margin:4px 0 12px">送出即表示您同意本公司依<a href="#" data-modal="privacy" style="color:inherit;text-decoration:underline">隱私政策</a>蒐集您填寫的資料，僅用於回覆詢問與工程聯繫。</p>
             <button type="submit" class="form-submit">
               <i class="fas fa-paper-plane"></i> 送出詢問
             </button>
@@ -1202,13 +1203,13 @@ const Footer = () => (
           <button id="modal-close-btn" class="modal-close"><i class="fas fa-times"></i></button>
         </div>
         <div class="modal-body">
-          <p>最後更新：2026 年 7 月</p>
+          <p>最後更新：2026 年 12 月</p>
           <h3>一、資料蒐集與使用目的</h3>
           <p>中華鋁模有限公司（以下簡稱「本公司」）在您使用本網站服務時，可能蒐集您的個人資料，包含：姓名、聯絡電話、電子信箱及詢問內容。蒐集目的為提供工程諮詢回覆、聯絡洽談及後續服務。</p>
           <h3>二、資料保護</h3>
           <p>本公司依據《個人資料保護法》相關規定，以合理之技術及管理措施，保護您所提供之個人資料，防止未經授權之存取、使用或揭露。本公司不會將您的個人資料出售、出租或以其他方式移轉給第三方，除非獲得您的同意或依法令規定。</p>
           <h3>三、Cookie 使用</h3>
-          <p>本網站可能使用 Cookie 技術以改善使用體驗。您可透過瀏覽器設定關閉 Cookie，惟部分功能可能因此受到影響。</p>
+          <p>本網站可能使用 Cookie 技術以改善使用體驗，並使用 Google Analytics 以彙總統計方式分析網站流量（例如瀏覽頁面、裝置類型、來源網址），不會用來識別您的個人身分。Google 對其所蒐集資料之處理，適用 Google 隱私權政策。您可透過瀏覽器設定關閉 Cookie，惟部分功能可能因此受到影響。</p>
           <h3>四、資料當事人之權利</h3>
           <p>依《個人資料保護法》，您享有查詢、閱覽、複製、補充、更正、限制處理及刪除個人資料之權利。如欲行使上述權利，請聯絡本公司：zonmo1961@gmail.com。</p>
           <h3>五、政策修訂</h3>
