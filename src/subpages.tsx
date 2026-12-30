@@ -643,8 +643,7 @@ export const SubPageBody = ({ page, children }: { page: SubPage; children?: any 
         <h1 class="sub-title">{page.h1}</h1>
         <p class="sub-lead">{page.lead}</p>
         <div class="sub-hero-actions">
-          <a href={CONTACT} class="btn-primary"><i class="fas fa-phone"></i>立即洽詢</a>
-          <a href="tel:0920880654" class="btn-outline"><i class="fas fa-mobile-alt"></i>0920-880-654</a>
+          <a href={CONTACT} class="btn-primary"><i class="fas fa-paper-plane"></i>立即洽詢</a>
         </div>
       </div>
     </header>
@@ -707,8 +706,7 @@ export const SubPageBody = ({ page, children }: { page: SubPage; children?: any 
         <h2>有模板工程要發包？</h2>
         <p>台北、新北、桃園營造廠歡迎洽詢，提供鋁合金模板、傳統模板與地下結構模板施作評估。</p>
         <div class="sub-hero-actions">
-          <a href={CONTACT} class="btn-primary"><i class="fas fa-paper-plane"></i>線上詢價</a>
-          <a href="tel:0920880654" class="btn-outline"><i class="fas fa-phone"></i>撥打 0920-880-654</a>
+          <a href={CONTACT} class="btn-primary"><i class="fas fa-paper-plane"></i>立即洽詢</a>
         </div>
       </div>
     </section>

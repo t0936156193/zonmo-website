@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { jsxRenderer } from 'hono/jsx-renderer'
 import { serveStatic } from 'hono/cloudflare-workers'
-import { ALL_SUBPAGES, PROJECTS_INDEX, SubPageBody, ProjectCards, sitemapXml, breadcrumbJsonLd, pageJsonLd } from './subpages'
+import { ALL_SUBPAGES, PROJECTS, PROJECTS_INDEX, SubPageBody, ProjectCards, sitemapXml, breadcrumbJsonLd, pageJsonLd } from './subpages'
 import { ArticleCards } from './articles'
 
 type Bindings = { LINE_CHANNEL_TOKEN?: string; LINE_USER_ID?: string }
@@ -25,16 +25,16 @@ app.get('/sitemap.xml', (c) => {
 
 // Layout renderer
 type PageMeta = { title?: string; description?: string; canonical?: string; ogImage?: string; ogAlt?: string; keywords?: string; jsonLd?: object[]; sub?: boolean }
-const CSS_VERSION = '20261104a' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
+const CSS_VERSION = '20261230b' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
 // GA4 評估 ID（資源「中華鋁模官網」555333777，掛在佑昇 GA 帳戶下）。空字串＝不載入追蹤碼。事件：phone_click／email_click／generate_lead（表單送出成功）。
 const GA_ID = 'G-RKGHFZP6N6'
-const DEFAULT_DESC = '中華鋁模有限公司專注鋁合金模板、傳統模板與地下結構／逆打工法施工，具住宅、產業園區、公共建設與土木工程實績，累計承攬總額逾 5.7 億，提供精準、高效、安全的模板工程解決方案。'
+const DEFAULT_DESC = '中華鋁模有限公司專注鋁合金模板與傳統模板施工，具住宅、產業園區、公共建設與土木工程實績，累計承攬總額逾 5.7 億，提供精準、高效、安全的模板工程解決方案。'
 const renderer = jsxRenderer(({ children, title, description, canonical, ogImage, ogAlt, keywords, jsonLd, sub }: { children?: any } & PageMeta) => (
   <html lang="zh-TW">
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>{title || '中華鋁模有限公司 | 鋁合金模板・逆打工法工程專家'}</title>
+      <title>{title || '中華鋁模有限公司 | 鋁合金模板・傳統模板工程專家'}</title>
       <meta name="description" content={description || DEFAULT_DESC} />
       <meta name="keywords" content={keywords || "中華鋁模,鋁合金模板,傳統模板,逆打工法,地下結構工程,模板工程,系統模板,建築模板,鋁模施工,模板安裝"} />
       <meta name="author" content="中華鋁模有限公司" />
@@ -45,8 +45,8 @@ const renderer = jsxRenderer(({ children, title, description, canonical, ogImage
       {/* Open Graph (Facebook / LINE 分享預覽) */}
       <meta property="og:type" content={sub ? "article" : "website"} />
       <meta property="og:url" content={canonical || "https://zonmo.com.tw/"} />
-      <meta property="og:title" content={title || "中華鋁模有限公司 | 鋁合金模板・逆打工法工程專家"} />
-      <meta property="og:description" content={description || "專注鋁合金模板、傳統模板與地下結構／逆打工法，累計承攬總額逾 5.7 億，為住宅、商業與公共建設提供精準施工服務。"} />
+      <meta property="og:title" content={title || "中華鋁模有限公司 | 鋁合金模板・傳統模板工程專家"} />
+      <meta property="og:description" content={description || "專注鋁合金模板與傳統模板，累計承攬總額逾 5.7 億，為住宅、商業與公共建設提供精準施工服務。"} />
       <meta property="og:site_name" content="中華鋁模有限公司" />
       <meta property="og:locale" content="zh_TW" />
       <meta property="og:image" content={ogImage ? "https://zonmo.com.tw" + ogImage : "https://zonmo.com.tw/static/og-image.jpg"} />
@@ -56,8 +56,8 @@ const renderer = jsxRenderer(({ children, title, description, canonical, ogImage
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title || "中華鋁模有限公司 | 鋁合金模板・逆打工法工程專家"} />
-      <meta name="twitter:description" content={description || "專注鋁合金模板、傳統模板與逆打工法施工，具深地下工程與大型建案實績。"} />
+      <meta name="twitter:title" content={title || "中華鋁模有限公司 | 鋁合金模板・傳統模板工程專家"} />
+      <meta name="twitter:description" content={description || "專注鋁合金模板與傳統模板施工，具深地下工程與大型建案實績。"} />
       <meta name="twitter:image" content={ogImage ? "https://zonmo.com.tw" + ogImage : "https://zonmo.com.tw/static/og-image.jpg"} />
 
       {/* 結構化資料 JSON-LD */}
@@ -68,7 +68,7 @@ const renderer = jsxRenderer(({ children, title, description, canonical, ogImage
         "alternateName": "ZON MO Co., Ltd.",
         "url": "https://zonmo.com.tw",
         "telephone": "+886-920-880-654",
-        "description": "專注鋁合金模板、傳統模板與地下結構／逆打工法施工，承接住宅、產業園區、公共建設與土木工程模板工程。",
+        "description": "專注鋁合金模板與傳統模板施工，承接住宅、產業園區、公共建設與土木工程模板工程。",
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "TW",
@@ -441,6 +441,53 @@ if (container) {
     if (e.key === 'ArrowRight') lbGo(1);
   });
 })();
+
+/* ---- 工程實績彈窗 ---- */
+(function() {
+  const box = document.getElementById('pj-modal');
+  if (!box) return;
+  const content = document.getElementById('pj-content');
+  const closeBtn = box.querySelector('.pj-close');
+  const dialog = box.querySelector('.pj-dialog');
+  let opener = null;
+
+  function open(card) {
+    const tpl = document.getElementById('pj-tpl-' + card.dataset.pj);
+    if (!tpl) return;
+    content.innerHTML = '';
+    content.appendChild(tpl.content.cloneNode(true));
+    opener = card;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    dialog.scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.pj-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      open(card);
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', e => {
+    if (e.target === box) return close();
+    const thumb = e.target.closest('[data-src]');
+    if (!thumb) return;
+    const main = content.querySelector('.pj-main');
+    main.src = thumb.dataset.src;
+    main.alt = thumb.dataset.alt;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+})();
 `
 
 // ── Hero Section ─────────────────────────────────────────────────────────────
@@ -460,18 +507,18 @@ const Hero = () => (
       <h1 class="hero-title">
         <span class="accent-text">築基深地</span>
         <br />鑄造卓越
-        <span class="hero-title-tag">鋁合金模板・逆打工法・模板工程專家</span>
+        <span class="hero-title-tag">鋁合金模板・傳統模板工程專家</span>
       </h1>
       <p class="hero-subtitle">
-        中華鋁模有限公司｜專業模板工程的精準施工品質
-        <br />專注鋁合金模板、傳統模板與地下結構／逆打工法，成為您值得信賴的建築夥伴。
+        中華鋁模有限公司｜精準施工、如期交付
+        <br />專注鋁合金模板與傳統模板，成為您值得信賴的建築夥伴。
       </p>
       <div class="hero-buttons">
         <a href="#services" class="btn-primary">
           <i class="fas fa-layer-group"></i>探索三大服務
         </a>
         <a href="#contact" class="btn-outline">
-          <i class="fas fa-phone"></i>立即洽詢
+          <i class="fas fa-paper-plane"></i>立即洽詢
         </a>
       </div>
       <div class="hero-stats">
@@ -509,12 +556,12 @@ const PartnersBar = () => (
       <div class="partners-inner">
         <span class="partners-label">協力合作夥伴</span>
         <div class="partner-badge">
-          <img src="/static/logo-yoson.jpg" alt="佑昇鷹架" class="partner-badge-logo" />
+          <img src="/static/logo-yoson-crop.png" alt="佑昇鷹架" class="partner-badge-logo" />
           <a href="https://www.yosonsf.com/" target="_blank" rel="noopener noreferrer" class="partner-badge-link">佑昇鷹架</a>
         </div>
         <div class="partner-badge-sep"></div>
         <div class="partner-badge">
-          <img src="/static/logo-hefeng.jpg" alt="禾鋒鋼筋" class="partner-badge-logo" />
+          <img src="/static/logo-hefeng-crop.png" alt="禾鋒鋼筋" class="partner-badge-logo" />
           <span>禾鋒鋼筋</span>
         </div>
       </div>
@@ -682,7 +729,7 @@ const Services = () => (
             </div>
             <div class="partner-card-body">
               <div class="partner-item">
-                <img src="/static/logo-yoson.jpg" alt="佑昇鷹架" class="partner-logo-img" />
+                <img src="/static/logo-yoson-crop.png" alt="佑昇鷹架" class="partner-logo-img" />
                 <div class="partner-item-text">
                   <h5>佑昇鷹架 <small>YO SON SCAFFOLDING</small></h5>
                   <p>專業鷹架搭設服務，搭配模板與地下結構施作，協助建立完整且安全的施工平台。</p>
@@ -693,7 +740,7 @@ const Services = () => (
               </div>
               <div class="partner-divider"></div>
               <div class="partner-item">
-                <img src="/static/logo-hefeng.jpg" alt="禾鋒鋼筋" class="partner-logo-img" />
+                <img src="/static/logo-hefeng-crop.png" alt="禾鋒鋼筋" class="partner-logo-img" />
                 <div class="partner-item-text">
                   <h5>禾鋒鋼筋</h5>
                   <p>與模板工程緊密協作的鋼筋加工夥伴，共同強化現場整合效率與結構品質。</p>
@@ -701,6 +748,25 @@ const Services = () => (
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* 服務內容 */}
+      <div class="scope fade-in">
+        <h3 class="scope-title">服務內容</h3>
+        <div class="scope-grid">
+          {[
+            { icon: 'fas fa-crosshairs', h: '精準施工', p: '鋁模配板依結構圖與建築圖逐一編號；每層拆模後檢查垂直度、平整度與尺寸，異常即時回饋調整。' },
+            { icon: 'fas fa-clipboard-check', h: '實績可查', p: '累計承攬總額逾 5.7 億，單案最高 2.4 億，最深施作至地下 5 層，涵蓋住宅、產業園區、公共建設與土木工程。' },
+            { icon: 'fas fa-file-alt', h: '免費鋁模評估書', p: '提供圖說，我們免費製作鋁模評估書，讓您在發包前先判斷案子適不適合用鋁模。' },
+            { icon: 'fas fa-drafting-compass', h: '參與前期規劃設計', p: '規劃設計階段就能加入，協調配板、開口位置與鋼筋、水電預留介面，減少施工中的變更。' },
+          ].map(s => (
+            <div class="scope-item">
+              <i class={s.icon}></i>
+              <h4>{s.h}</h4>
+              <p>{s.p}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -801,6 +867,101 @@ const projectRecords = [
   },
 ]
 
+// 首頁實績卡片：照片與簡介取自各案內頁。只用該案自己的照片，沒有就放圖示，不借用別案。
+// 之後要放完工示意圖：在下面對應案子加 images: [{ src, alt, kind: 'render' }]
+type ProjectImage = { src: string; alt: string; kind?: 'photo' | 'render' }
+const projectExtra: Record<string, { path?: string; intro?: string; images?: ProjectImage[] }> = {
+  '01': { path: '/projects/yunyuzhou-industrial-park' },
+  '02': { path: '/projects/mingsen-aluminum-formwork' },
+  '03': { path: '/projects/mingsen-formwork' },
+  '04': { intro: '公共建築新建工程的模板施作，業主宏昇營造。' },
+  '05': { path: '/projects/guangsan-detention-pond' },
+  '06': { path: '/projects/guishan-culvert' },
+}
+
+const projectDetail = (no: string) => {
+  const extra = projectExtra[no] || {}
+  const page = PROJECTS.find(p => p.path === extra.path)
+  const seen = new Set<string>()
+  const source: ProjectImage[] = extra.images || page?.photos || []
+  return {
+    path: extra.path,
+    intro: extra.intro || page?.lead || '',
+    points: page?.blocks.find(b => b.h === '施工重點')?.list || [],
+    images: source.filter(ph => !seen.has(ph.src) && !!seen.add(ph.src)),
+  }
+}
+
+const ProjectCard = ({ r }: { r: (typeof projectRecords)[number] }) => {
+  const d = projectDetail(r.no)
+  const cover = d.images[0]
+  const inner = (
+    <>
+      <span class="pj-thumb">
+        {cover
+          ? <img src={cover.src} alt={cover.alt} loading="lazy" />
+          : <span class="pj-thumb-icon"><i class={r.icon}></i><span>{r.floors}</span></span>}
+        <span class="pj-tag">{r.tag}</span>
+      </span>
+      <span class="pj-body">
+        <span class="pj-name">{r.name}</span>
+        <span class="pj-sub">{r.subName}</span>
+        <span class="pj-meta">業主 {r.owner}・{r.location}・{r.year}</span>
+        <span class="pj-amount">{r.amount}</span>
+        <span class="pj-more">{cover ? '看照片與簡介' : '看簡介'} <i class="fas fa-expand-alt"></i></span>
+      </span>
+    </>
+  )
+  return d.path
+    ? <a class="pj-card" href={d.path} data-pj={r.no}>{inner}</a>
+    : <button type="button" class="pj-card" data-pj={r.no}>{inner}</button>
+}
+
+const ProjectDetail = ({ r }: { r: (typeof projectRecords)[number] }) => {
+  const d = projectDetail(r.no)
+  const cover = d.images[0]
+  return (
+    <template id={'pj-tpl-' + r.no}>
+      <div class="pj-media">
+        {cover ? (
+          <>
+            <div class="pj-main-wrap">
+              <img class="pj-main" src={cover.src} alt={cover.alt} />
+              {cover.kind === 'render' && <span class="pj-render-note">完工示意圖</span>}
+            </div>
+            {d.images.length > 1 && (
+              <div class="pj-thumbs">
+                {d.images.map(ph => (
+                  <button type="button" data-src={ph.src} data-alt={ph.alt} aria-label={ph.alt}>
+                    <img src={ph.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <div class="pj-thumb-icon pj-thumb-icon-lg"><i class={r.icon}></i><span>照片整理中</span></div>
+        )}
+      </div>
+      <div class="pj-info">
+        <span class="pj-kicker">{r.tag}</span>
+        <h3>{r.name}</h3>
+        <p class="pj-info-sub">{r.subName}</p>
+        <p class="pj-intro">{d.intro}</p>
+        <dl class="pj-specs">
+          <div><dt>業主</dt><dd>{r.owner}</dd></div>
+          <div><dt>地點</dt><dd>{r.location}</dd></div>
+          <div><dt>規模</dt><dd>{r.floors}</dd></div>
+          <div><dt>年度</dt><dd>{r.year}</dd></div>
+          <div><dt>合約金額</dt><dd>{r.amount}</dd></div>
+        </dl>
+        {d.points.length > 0 && <ul class="pj-points">{d.points.map(t => <li>{t}</li>)}</ul>}
+        {d.path && <a href={d.path} class="service-more">看完整介紹 <i class="fas fa-arrow-right"></i></a>}
+      </div>
+    </template>
+  )
+}
+
 const Projects = () => (
   <section id="projects" class="projects">
     <div class="container">
@@ -809,61 +970,19 @@ const Projects = () => (
         <span class="section-label">PROJECTS</span>
         <h2 class="section-title">工程實績，品質驗證</h2>
         <div class="section-divider"></div>
-        <p class="section-desc" style="margin:0 auto">累計承攬總額逾 5.7 億，代表工程涵蓋住宅、產業園區、公共建設與土木工程，展現中華鋁模在不同案型中的整合能力與交付經驗。</p>
+        <p class="section-desc" style="margin:0 auto">累計承攬總額逾 5.7 億，代表工程涵蓋住宅、產業園區、公共建設與土木工程，展現中華鋁模在不同案型中的整合能力與交付經驗。點任一案子可看照片與簡介。</p>
         <a href="/projects" class="service-more projects-more">查看各案詳細介紹 <i class="fas fa-arrow-right"></i></a>
       </div>
 
-      {/* 代表工程實績列表 */}
-      <div class="records-wrap fade-in">
-        <div class="records-header">
-          <i class="fas fa-clipboard-list"></i>
-          <span>工程實績一覽</span>
-        </div>
-        <div class="records-table">
-          {/* Table Header */}
-          <div class="records-thead">
-            <div class="rec-col rec-no">編號</div>
-            <div class="rec-col rec-name">工地名稱</div>
-            <div class="rec-col rec-owner">業主</div>
-            <div class="rec-col rec-loc">地點</div>
-            <div class="rec-col rec-floors">規模</div>
-            <div class="rec-col rec-year">年度</div>
-            <div class="rec-col rec-amount">合約金額</div>
-          </div>
-          {/* Table Rows */}
-          {projectRecords.map((r, i) => (
-            <div class="records-row fade-in" key={i}>
-              <div class="rec-col rec-no">
-                <span class="rec-no-num">{r.no}</span>
-              </div>
-              <div class="rec-col rec-name">
-                <div class="rec-name-wrap">
-                  <i class={r.icon + ' rec-icon'}></i>
-                  <div>
-                    <div class="rec-name-main">{r.name}</div>
-                    <div class="rec-name-sub">{r.subName}</div>
-                  </div>
-                </div>
-                <span class="rec-tag">{r.tag}</span>
-              </div>
-              <div class="rec-col rec-owner">
-                <i class="fas fa-user-tie rec-owner-icon"></i>
-                {r.owner}
-              </div>
-              <div class="rec-col rec-loc">
-                <i class="fas fa-map-marker-alt rec-loc-icon"></i>
-                {r.location}
-              </div>
-              <div class="rec-col rec-floors">
-                <i class="fas fa-layer-group rec-floors-icon"></i>
-                {r.floors}
-              </div>
-              <div class="rec-col rec-year">{r.year}</div>
-              <div class="rec-col rec-amount">
-                <span class="rec-amount-val">{r.amount}</span>
-              </div>
-            </div>
-          ))}
+      {/* 代表工程實績卡片：點開看照片與簡介 */}
+      <div class="pj-grid fade-in">
+        {projectRecords.map(r => <ProjectCard r={r} />)}
+      </div>
+      {projectRecords.map(r => <ProjectDetail r={r} />)}
+      <div id="pj-modal" class="pj-modal" role="dialog" aria-modal="true" aria-label="工程實績詳情">
+        <div class="pj-dialog">
+          <button type="button" class="pj-close" aria-label="關閉"><i class="fas fa-times"></i></button>
+          <div id="pj-content" class="pj-content"></div>
         </div>
       </div>
 
@@ -1138,7 +1257,7 @@ const Footer = () => (
               <div class="en">ZON MO Co., Ltd.</div>
             </div>
           </div>
-          <p>專注鋁合金模板、傳統模板與地下結構／逆打工法施工，累積住宅、產業園區、公共建設與土木工程實績，提供值得信賴的模板工程解決方案。</p>
+          <p>專注鋁合金模板與傳統模板施工，累積住宅、產業園區、公共建設與土木工程實績，提供值得信賴的模板工程解決方案。</p>
           <div class="footer-reg">統一編號：54738771</div>
         </div>
         <div class="footer-col">
@@ -1235,10 +1354,10 @@ const Navbar = () => (
           </div>
         </a>
         <div class="nav-links">
+          <a href="/projects">工程實績</a>
           <a href="/#about">關於我們</a>
           <a href="/#values">核心優勢</a>
           <a href="/#services">服務項目</a>
-          <a href="/projects">工程實績</a>
           <a href="/articles">工程知識</a>
           <a href="/#recruitment">人才招募</a>
           <a href="/#contact" class="nav-cta">立即洽詢</a>
@@ -1307,17 +1426,17 @@ app.get('/', (c) => {
     <>
       <Navbar />
       <Hero />
+      <Projects />
       <PartnersBar />
       <About />
       <Values />
       <Services />
-      <Projects />
       <Contact />
       <Recruitment />
       <Footer />
       <button id="scroll-top" title="回到頂端"><i class="fas fa-chevron-up"></i></button>
     </>,
-    { title: '中華鋁模有限公司 | 鋁合金模板・逆打工法工程專家' }
+    { title: '中華鋁模有限公司 | 鋁合金模板・傳統模板工程專家' }
   )
 })
 
