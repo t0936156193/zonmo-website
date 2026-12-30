@@ -1090,7 +1090,7 @@ const Contact = () => (
             <div class="contact-card-icon"><i class="fas fa-user-tie"></i></div>
             <div class="contact-card-content">
               <label>工程洽詢窗口</label>
-              <span>王孟源</span>
+              <span>王証毅</span>
               <small>中華鋁模有限公司</small>
             </div>
           </div>
