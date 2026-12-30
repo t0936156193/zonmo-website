@@ -25,7 +25,7 @@ app.get('/sitemap.xml', (c) => {
 
 // Layout renderer
 type PageMeta = { title?: string; description?: string; canonical?: string; ogImage?: string; ogAlt?: string; keywords?: string; jsonLd?: object[]; sub?: boolean }
-const CSS_VERSION = '20261230d' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
+const CSS_VERSION = '20261230e' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
 // GA4 評估 ID（資源「中華鋁模官網」555333777，掛在佑昇 GA 帳戶下）。空字串＝不載入追蹤碼。事件：phone_click／email_click／generate_lead（表單送出成功）。
 const GA_ID = 'G-RKGHFZP6N6'
 const DEFAULT_DESC = '中華鋁模有限公司專注鋁合金模板與傳統模板施工，具住宅、產業園區、公共建設與土木工程實績，累計承攬總額逾 5.7 億，提供精準、高效、安全的模板工程解決方案。'
@@ -287,6 +287,17 @@ document.querySelectorAll('[data-modal="privacy"]').forEach(btn => {
 document.getElementById('modal-close-btn').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
+/* ---- 索取免費評估書：帶到表單並選好類別 ---- */
+document.querySelectorAll('[data-assess]').forEach(a => {
+  a.addEventListener('click', () => {
+    const sel = document.querySelector('#contact-form select[name="詢問類別"]');
+    const msg = document.querySelector('#contact-form textarea[name="訊息內容"]');
+    if (sel) sel.value = '免費鋁模評估書';
+    if (msg) msg.placeholder = '請填案名、地點、樓層數。圖說怎麼傳，我們收到後與您聯絡。';
+    window.zonmoTrack('assessment_cta', { page_path: location.pathname });
+  });
+});
+
 /* ---- Contact form (/api/contact → LINE ＋ 試算表) ---- */
 window.__zonmoLoadedAt = Date.now();
 const form = document.getElementById('contact-form');
@@ -516,7 +527,10 @@ const Hero = () => (
         <br />專注鋁合金模板與傳統模板，成為您值得信賴的建築夥伴。
       </p>
       <div class="hero-buttons">
-        <a href="#services" class="btn-primary">
+        <a href="#contact" class="btn-primary" data-assess>
+          <i class="fas fa-file-alt"></i>索取免費鋁模評估書
+        </a>
+        <a href="#services" class="btn-outline">
           <i class="fas fa-layer-group"></i>探索三大服務
         </a>
         <a href="#contact" class="btn-outline">
@@ -752,24 +766,78 @@ const Services = () => (
           </div>
         </div>
       </div>
+    </div>
+  </section>
+)
 
-      {/* 服務內容 */}
-      <div class="scope fade-in">
-        <h3 class="scope-title">服務內容</h3>
-        <div class="scope-grid">
-          {[
-            { icon: 'fas fa-crosshairs', h: '精準施工', p: '鋁模配板依結構圖與建築圖逐一編號；每層拆模後檢查垂直度、平整度與尺寸，異常即時回饋調整。' },
-            { icon: 'fas fa-clipboard-check', h: '實績可查', p: '累計承攬總額逾 5.7 億，單案最高 2.4 億，最深施作至地下 5 層，涵蓋住宅、產業園區、公共建設與土木工程。' },
-            { icon: 'fas fa-file-alt', h: '免費鋁模評估書', p: '提供圖說，我們免費製作鋁模評估書，讓您在發包前先判斷案子適不適合用鋁模。' },
-            { icon: 'fas fa-drafting-compass', h: '參與前期規劃設計', p: '規劃設計階段就能加入，協調配板、開口位置與鋼筋、水電預留介面，減少施工中的變更。' },
-          ].map(s => (
-            <div class="scope-item">
-              <i class={s.icon}></i>
-              <h4>{s.h}</h4>
-              <p>{s.p}</p>
-            </div>
-          ))}
+// ── 施工精準度 ───────────────────────────────────────────────────────────────
+// 數值出處：公司鋁模評估報告書 3.1.8「鋁合金模板驗收標準」，改數字前先跟公司確認
+const Precision = () => (
+  <section id="precision" class="precision">
+    <div class="container">
+      <div class="sec-head fade-in">
+        <span class="section-label">PRECISION</span>
+        <h2 class="section-title">施工精準度，有數字可驗收</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">鋁合金模板工程照下列標準驗收，每層拆模後逐項檢查，發現偏差就回頭調整配板與組立方式。</p>
+      </div>
+      <div class="prec-grid fade-in">
+        {[
+          { pre: '≤', num: '3', unit: 'mm', h: '內牆模板接縫順平', p: '用 180 公分水平尺檢查，油漆工程磨平後即可批土施作。' },
+          { pre: '', num: '2/1000', unit: '× 樓高', h: '外牆層與層之間誤差', p: '以樓高 3 公尺換算，誤差約 6 mm。' },
+          { pre: '<', num: '5', unit: 'mm', h: '樓層接縫', p: '拆模直接貼磚的範圍，超過 3 mm 的高低差一律磨平或修補整平。' },
+        ].map(s => (
+          <div class="prec-item">
+            <div class="prec-num">{s.pre ? <span>{s.pre}</span> : null}{s.num}<small>{s.unit}</small></div>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </div>
+        ))}
+      </div>
+      <ol class="prec-flow fade-in">
+        <li><b>配板設計</b>依結構圖與建築圖逐塊編號</li>
+        <li><b>首層試組</b>校正垂直度、平整度與接縫</li>
+        <li><b>逐層檢查</b>拆模後量完成面與尺寸</li>
+        <li><b>回饋調整</b>抓到異常就修正，不讓它跟著上樓</li>
+      </ol>
+      <p class="prec-note">實際驗收項目與標準，以工程合約約定為準。</p>
+    </div>
+  </section>
+)
+
+// ── 免費鋁模評估書／參與前期設計 ─────────────────────────────────────────────
+const Assessment = () => (
+  <section id="assessment" class="assess">
+    <div class="container">
+      <div class="sec-head fade-in">
+        <span class="section-label">FREE ASSESSMENT</span>
+        <h2 class="section-title">免費鋁模評估書<br />圖還沒定案就能找我們</h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">發包前先把圖面看一輪：這個案子適不適合用鋁模、哪些地方要先改，評估書寫清楚。</p>
+      </div>
+      <div class="assess-grid fade-in">
+        <div class="assess-card">
+          <h3><i class="fas fa-file-alt"></i>評估書看什麼</h3>
+          <ul class="assess-list">
+            <li><b>立面圖</b>外牆造型與各向立面的變化</li>
+            <li><b>平面圖</b>結構牆、陽台在各樓層的變化與疑難位置</li>
+            <li><b>結構圖</b>柱、樑、版的位置與版厚變化</li>
+            <li><b>處理建議</b>鋁模不好做的地方逐項列出，附建議做法</li>
+          </ul>
         </div>
+        <div class="assess-card">
+          <h3><i class="fas fa-drafting-compass"></i>參與前期設計，先改掉這些</h3>
+          <ul class="assess-list">
+            <li><b>樑到牆間距小於 40 公分</b>建議增築，間距太小模板不好拆、不好施工</li>
+            <li><b>牆邊尺寸帶小數點</b>建議調成整數或 5 公分倍數</li>
+            <li><b>窗邊翼牆不足 10 公分</b>會影響窗框收邊，先把做法定下來</li>
+            <li><b>裝修介面</b>結構體圖階段就先檢討，避免事後介面不足</li>
+          </ul>
+        </div>
+      </div>
+      <div class="assess-cta fade-in">
+        <a href="#contact" class="btn-primary" data-assess><i class="fas fa-file-alt"></i>索取免費鋁模評估書</a>
+        <p>請準備：建築立面圖、平面圖、結構圖，以及樓梯與管道間的平面、剖面詳圖。</p>
       </div>
     </div>
   </section>
@@ -1157,6 +1225,7 @@ const Contact = () => (
               <label>詢問類別</label>
               <select name="詢問類別">
                 <option value="">請選擇詢問類別</option>
+                <option>免費鋁模評估書</option>
                 <option>鋁合金模板工程諮詢</option>
                 <option>傳統模板工程諮詢</option>
                 <option>地下結構／逆打工法諮詢</option>
@@ -1443,6 +1512,8 @@ app.get('/', (c) => {
       <Navbar />
       <Hero />
       <Projects />
+      <Precision />
+      <Assessment />
       <PartnersBar />
       <About />
       <Values />

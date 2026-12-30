@@ -2458,7 +2458,7 @@ footer { color: rgba(255,255,255,.72); }
   .hero-particles, .hero-scroll { display: none; }
 }
 
-/* ===== 2026-12-30 實績卡片／彈窗／服務內容（回復＝刪掉這段） ===== */
+/* ===== 2026-12-30 實績卡片／彈窗（回復＝刪掉這段） ===== */
 .pj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
 .pj-card {
   display: flex; flex-direction: column; padding: 0; text-align: left; font: inherit; color: var(--text);
@@ -2505,16 +2505,8 @@ footer { color: rgba(255,255,255,.72); }
 .pj-specs dd { font-weight: 700; margin: 0; }
 .pj-points { list-style: disc; padding-left: 1.2em; margin-bottom: 16px; font-size: .9rem; line-height: 1.75; }
 
-.scope { margin-top: 56px; }
-.scope-title { font-size: 1.4rem; font-weight: 900; color: var(--dark); text-align: center; margin-bottom: 24px; }
-.scope-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.scope-item { background: var(--white); border: 1px solid var(--light); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 24px 22px; }
-.scope-item i { font-size: 24px; color: var(--accent-dk); margin-bottom: 12px; display: block; }
-.scope-item h4 { font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
-.scope-item p { font-size: .9rem; line-height: 1.8; color: var(--gray-800); }
-
 @media (max-width: 960px) {
-  .pj-grid, .scope-grid { grid-template-columns: repeat(2, 1fr); }
+  .pj-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
   .pj-modal { padding: 10px; }
@@ -2523,7 +2515,7 @@ footer { color: rgba(255,255,255,.72); }
   .pj-thumb-icon-lg { min-height: 180px; }
 }
 @media (max-width: 640px) {
-  .pj-grid, .scope-grid { grid-template-columns: 1fr; }
+  .pj-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-dialog { animation: none; }
@@ -2542,6 +2534,46 @@ footer { color: rgba(255,255,255,.72); }
   .partners-label { display: block; font-size: 17px; letter-spacing: 4px; }
   .partner-badge { flex: 1 1 0; max-width: none; min-width: 0; flex-direction: column; gap: 10px; padding: 12px; font-size: 17px; }
   .partner-badge-logo { width: 100%; height: 112px; }
+}
+
+/* ===== 2026-12-30 施工精準度／免費鋁模評估書（回復＝刪掉這段） ===== */
+.sec-head { text-align: center; margin-bottom: 44px; }
+.sec-head .section-divider { margin: 18px auto; }
+.sec-head .section-desc { margin: 0 auto; max-width: 640px; }
+
+.precision { background: var(--dark); color: var(--white); padding: 96px 0; }
+.precision .section-title { color: var(--white); }
+.precision .section-label { color: var(--accent-lt); }
+.precision .section-desc { color: var(--on-dark); }
+.prec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prec-item { text-align: center; padding: 34px 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-top: 3px solid var(--accent-lt); border-radius: var(--radius-lg); }
+.prec-num { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.15; color: var(--accent-lt); white-space: nowrap; }
+.prec-num span { margin-right: 6px; font-size: .7em; }
+.prec-num small { margin-left: 6px; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.prec-item h3 { font-size: 1.1rem; margin: 14px 0 8px; }
+.prec-item p { font-size: .92rem; line-height: 1.8; color: var(--on-dark); }
+.prec-flow { list-style: none; counter-reset: pf; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; }
+.prec-flow li { counter-increment: pf; font-size: .88rem; line-height: 1.7; color: var(--on-dark); border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
+.prec-flow b { display: block; font-size: 1rem; color: var(--white); margin-bottom: 4px; }
+.prec-flow b::before { content: counter(pf) '. '; color: var(--accent-lt); }
+.prec-note { margin-top: 28px; text-align: center; font-size: .82rem; color: rgba(255,255,255,.62); }
+
+.assess { background: var(--off-white); padding: 96px 0; }
+.assess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.assess-card { background: var(--white); border: 1px solid var(--light); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 30px 28px; }
+.assess-card h3 { display: flex; gap: 10px; align-items: center; font-size: 1.15rem; color: var(--dark); margin-bottom: 8px; }
+.assess-card h3 i { color: var(--accent-dk); }
+.assess-list { list-style: none; padding: 0; margin: 0; }
+.assess-list li { padding: 14px 0; border-bottom: 1px solid var(--light); font-size: .92rem; line-height: 1.75; color: var(--gray-800); }
+.assess-list li:last-child { border-bottom: 0; }
+.assess-list b { display: block; font-size: 1rem; color: var(--dark); }
+.assess-cta { text-align: center; margin-top: 36px; }
+.assess-cta p { margin-top: 14px; font-size: .9rem; color: var(--gray-800); }
+
+@media (max-width: 860px) {
+  .prec-grid, .assess-grid { grid-template-columns: 1fr; }
+  .prec-flow { grid-template-columns: repeat(2, 1fr); }
+  .precision, .assess { padding: 64px 0; }
 }
 
 /* 圖片出處（政府開放資料要求註明） */
