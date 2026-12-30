@@ -2544,3 +2544,6 @@ footer { color: rgba(255,255,255,.72); }
   .partner-badge-logo { width: 100%; height: 112px; }
 }
 
+/* 圖片出處（政府開放資料要求註明） */
+.pj-credit { position: absolute; left: 8px; bottom: 8px; background: rgba(2,30,47,.78); color: #fff; font-size: 11px; line-height: 1.5; padding: 1px 8px; border-radius: 3px; }
+.pj-credit:empty { display: none; }

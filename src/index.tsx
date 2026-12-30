@@ -25,7 +25,7 @@ app.get('/sitemap.xml', (c) => {
 
 // Layout renderer
 type PageMeta = { title?: string; description?: string; canonical?: string; ogImage?: string; ogAlt?: string; keywords?: string; jsonLd?: object[]; sub?: boolean }
-const CSS_VERSION = '20261230b' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
+const CSS_VERSION = '20261230d' // 改 style.css 就升版本，否則使用者瀏覽器會用快取的舊 CSS（max-age 4 小時）
 // GA4 評估 ID（資源「中華鋁模官網」555333777，掛在佑昇 GA 帳戶下）。空字串＝不載入追蹤碼。事件：phone_click／email_click／generate_lead（表單送出成功）。
 const GA_ID = 'G-RKGHFZP6N6'
 const DEFAULT_DESC = '中華鋁模有限公司專注鋁合金模板與傳統模板施工，具住宅、產業園區、公共建設與土木工程實績，累計承攬總額逾 5.7 億，提供精準、高效、安全的模板工程解決方案。'
@@ -483,6 +483,8 @@ if (container) {
     const main = content.querySelector('.pj-main');
     main.src = thumb.dataset.src;
     main.alt = thumb.dataset.alt;
+    content.querySelector('.pj-render-note').style.display = thumb.dataset.kind === 'render' ? '' : 'none';
+    content.querySelector('.pj-main-wrap .pj-credit').textContent = thumb.dataset.credit;
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && box.classList.contains('open')) close();
@@ -869,13 +871,25 @@ const projectRecords = [
 
 // 首頁實績卡片：照片與簡介取自各案內頁。只用該案自己的照片，沒有就放圖示，不借用別案。
 // 之後要放完工示意圖：在下面對應案子加 images: [{ src, alt, kind: 'render' }]
-type ProjectImage = { src: string; alt: string; kind?: 'photo' | 'render' }
-const projectExtra: Record<string, { path?: string; intro?: string; images?: ProjectImage[] }> = {
+type ProjectImage = { src: string; alt: string; kind?: 'photo' | 'render'; credit?: string }
+// images＝整組換掉內頁照片；more＝接在內頁照片後面。credit 有填會印在圖上（政府開放資料一定要註明出處）
+const P = '/static/photos/'
+const NTPC = '照片：新北市政府地政局'
+const projectExtra: Record<string, { path?: string; intro?: string; images?: ProjectImage[]; more?: ProjectImage[] }> = {
   '01': { path: '/projects/yunyuzhou-industrial-park' },
-  '02': { path: '/projects/mingsen-aluminum-formwork' },
-  '03': { path: '/projects/mingsen-formwork' },
+  '02': { path: '/projects/mingsen-aluminum-formwork', more: [
+    { src: P + 'pj-mingsen-render.jpg', alt: '鳴森苑住宅完工示意圖', kind: 'render' },
+  ] },
+  '03': { path: '/projects/mingsen-formwork', images: [
+    { src: P + 'pj-mingsen-steel.jpg', alt: '鳴森苑地上結構施工中' },
+    { src: P + 'pj-mingsen-steel-full.jpg', alt: '鳴森苑工區外觀與地上結構' },
+  ] },
   '04': { intro: '公共建築新建工程的模板施作，業主宏昇營造。' },
-  '05': { path: '/projects/guangsan-detention-pond' },
+  '05': { path: '/projects/guangsan-detention-pond', images: [
+    { src: P + 'pj-guangsan-pour.jpg', alt: '廣停三滯洪池結構施工', credit: NTPC },
+    { src: P + 'pj-guangsan-inside.jpg', alt: '廣停三滯洪池內部', credit: NTPC },
+    { src: P + 'pj-guangsan-top.jpg', alt: '滯洪池上方的廣停三公共停車場', credit: NTPC },
+  ] },
   '06': { path: '/projects/guishan-culvert' },
 }
 
@@ -883,7 +897,7 @@ const projectDetail = (no: string) => {
   const extra = projectExtra[no] || {}
   const page = PROJECTS.find(p => p.path === extra.path)
   const seen = new Set<string>()
-  const source: ProjectImage[] = extra.images || page?.photos || []
+  const source: ProjectImage[] = extra.images || [...(page?.photos || []), ...(extra.more || [])]
   return {
     path: extra.path,
     intro: extra.intro || page?.lead || '',
@@ -902,6 +916,7 @@ const ProjectCard = ({ r }: { r: (typeof projectRecords)[number] }) => {
           ? <img src={cover.src} alt={cover.alt} loading="lazy" />
           : <span class="pj-thumb-icon"><i class={r.icon}></i><span>{r.floors}</span></span>}
         <span class="pj-tag">{r.tag}</span>
+        {cover?.credit && <span class="pj-credit">{cover.credit}</span>}
       </span>
       <span class="pj-body">
         <span class="pj-name">{r.name}</span>
@@ -927,12 +942,13 @@ const ProjectDetail = ({ r }: { r: (typeof projectRecords)[number] }) => {
           <>
             <div class="pj-main-wrap">
               <img class="pj-main" src={cover.src} alt={cover.alt} />
-              {cover.kind === 'render' && <span class="pj-render-note">完工示意圖</span>}
+              <span class="pj-render-note" style={cover.kind === 'render' ? '' : 'display:none'}>完工示意圖</span>
+              <span class="pj-credit">{cover.credit || ''}</span>
             </div>
             {d.images.length > 1 && (
               <div class="pj-thumbs">
                 {d.images.map(ph => (
-                  <button type="button" data-src={ph.src} data-alt={ph.alt} aria-label={ph.alt}>
+                  <button type="button" data-src={ph.src} data-alt={ph.alt} data-kind={ph.kind || 'photo'} data-credit={ph.credit || ''} aria-label={ph.alt}>
                     <img src={ph.src} alt="" loading="lazy" />
                   </button>
                 ))}
